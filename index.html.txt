@@ -1,0 +1,166 @@
+!DOCTYPE html
+html lang=en
+head
+meta charset=UTF-8 
+meta name=viewport content=width=device-width, initial-scale=1 
+titleJarvis Style AI Assistanttitle
+style
+  @import url('httpsfonts.googleapis.comcss2family=Orbitronwght@500&display=swap');
+  body {
+    margin 0;
+    height 100vh;
+    background radial-gradient(circle at center, #0f111a, #000000);
+    color #00ff99;
+    font-family 'Orbitron', monospace, monospace;
+    display flex;
+    flex-direction column;
+    align-items center;
+    justify-content center;
+    overflow hidden;
+  }
+  h1 {
+    font-weight 500;
+    text-transform uppercase;
+    letter-spacing 0.2em;
+    margin-bottom 10px;
+    text-shadow 0 0 10px #00ff99;
+  }
+  #screen {
+    background rgba(0, 255, 153, 0.05);
+    border 2px solid #00ff99;
+    border-radius 10px;
+    width 90vw;
+    max-width 600px;
+    height 300px;
+    padding 20px;
+    box-sizing border-box;
+    overflow-y auto;
+    font-size 1.1rem;
+    line-height 1.4rem;
+    box-shadow 0 0 30px #00ff99;
+  }
+  #input-area {
+    margin-top 20px;
+    width 90vw;
+    max-width 600px;
+    display flex;
+  }
+  #input-area input[type=text] {
+    flex-grow 1;
+    padding 12px 15px;
+    font-size 1.1rem;
+    border-radius 5px 0 0 5px;
+    border none;
+    outline none;
+    background rgba(0,255,153,0.1);
+    color #00ff99;
+    box-shadow inset 0 0 8px #00ff99;
+    font-family 'Orbitron', monospace;
+  }
+  #input-area button {
+    padding 12px 20px;
+    font-size 1.1rem;
+    border-radius 0 5px 5px 0;
+    border none;
+    background #00ff99;
+    color #000;
+    font-weight 700;
+    cursor pointer;
+    box-shadow 0 0 15px #00ff99;
+    transition background 0.3s ease;
+  }
+  #input-area buttonhover {
+    background #00cc77;
+  }
+  .message {
+    margin-bottom 15px;
+  }
+  .user {
+    text-align right;
+    color #00ffcc;
+  }
+  .jarvis {
+    text-align left;
+    color #00ff99;
+  }
+   blinking cursor 
+  .blinking-cursor {
+    font-weight 900;
+    font-size 1.2rem;
+    color #00ff99;
+    animation blink 1.2s infinite;
+  }
+  @keyframes blink {
+    0% { opacity 1; }
+    50% { opacity 0; }
+    100% { opacity 1; }
+  }
+style
+head
+body
+h1JARVISh1
+div id=screen aria-live=polite aria-atomic=false role=log
+  div class=message jarvisHello, I am Jarvis. How can I assist you todayspan class=blinking-cursorspandiv
+div
+
+div id=input-area
+  input type=text id=user-input placeholder=Type your command or question here... autocomplete=off aria-label=User command input
+  button id=send-btn aria-label=Send commandSendbutton
+div
+
+script
+  const screen = document.getElementById('screen');
+  const userInput = document.getElementById('user-input');
+  const sendBtn = document.getElementById('send-btn');
+
+  function appendMessage(text, sender) {
+    const messageDiv = document.createElement('div');
+    messageDiv.classList.add('message', sender);
+    messageDiv.textContent = text;
+    screen.appendChild(messageDiv);
+    screen.scrollTop = screen.scrollHeight;
+  }
+
+  function jarvisResponse(input) {
+    const text = input.toLowerCase().trim();
+     basic simple responses, you can expand these or integrate with real AI later
+    if (text.includes('hello')  text.includes('hi')) {
+      return 'Hello! How can I help you today';
+    } else if (text.includes('time')) {
+      return `Current time is ${new Date().toLocaleTimeString()}.`;
+    } else if (text.includes('date')) {
+      return `Today's date is ${new Date().toLocaleDateString()}.`;
+    } else if (text.includes('your name')) {
+      return 'I am Jarvis, your personal AI assistant.';
+    } else if (text.includes('help')) {
+      return 'Try asking me about the time, date, or just say hello!';
+    } else if (text === '') {
+      return 'Please type something so I can assist you.';
+    } else {
+      return 'Sorry, I did not understand that command. Try help for options.';
+    }
+  }
+
+  function sendMessage() {
+    const text = userInput.value;
+    if (!text.trim()) return;
+    appendMessage(text, 'user');
+    userInput.value = '';
+    setTimeout(() = {
+      let response = jarvisResponse(text);
+      appendMessage(response, 'jarvis');
+    }, 700);
+  }
+
+  sendBtn.addEventListener('click', sendMessage);
+  userInput.addEventListener('keydown', (e) = {
+    if (e.key === 'Enter') {
+      sendMessage();
+    }
+  });
+
+   Focus the input on load
+  userInput.focus();
+script
+body
+html
